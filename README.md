@@ -1,93 +1,125 @@
-# Dashboard de rotación de empleados — IBM HR Analytics
+# Dashboard interactivo de rotación de empleados – IBM HR Analytics
 
-## Descripción del proyecto
+## 1. Descripción del proyecto
 
-Este proyecto consiste en el desarrollo de un dashboard interactivo para analizar la rotación de empleados utilizando el conjunto de datos IBM HR Analytics Employee Attrition & Performance, compuesto por 1.470 registros y 35 variables. La información contiene características personales, laborales y salariales de los empleados.
+Este proyecto consiste en el desarrollo de un dashboard interactivo para analizar la rotación de empleados de una organización, utilizando el conjunto de datos **IBM HR Analytics Employee Attrition & Performance**. El dataset contiene información de 1.470 empleados y 35 variables relacionadas con sus características personales, laborales y salariales.
 
-El propósito del análisis es identificar patrones relacionados con la permanencia y el retiro del personal, explorando variables como la edad, el departamento, el nivel del cargo y los ingresos mensuales. Se busca facilitar la comprensión de los datos y aportar información que pueda orientar decisiones relacionadas con la gestión del talento humano.
+El objetivo principal es explorar los factores asociados con la permanencia y el retiro de los empleados, mediante indicadores estadísticos, filtros interactivos y visualizaciones que faciliten la interpretación de los resultados y apoyen la toma de decisiones en la gestión del talento humano.
 
-La aplicación fue desarrollada en Python utilizando Streamlit, Pandas, Plotly y SciPy. Incluye filtros interactivos, indicadores, visualizaciones, una comparación estadística de ingresos y una narrativa analítica dirigida a personas sin conocimientos técnicos.
+La aplicación fue desarrollada en Python utilizando las librerías Pandas, Streamlit, Plotly y SciPy. Permite explorar información por departamento, edad e ingreso mensual, consultar indicadores de rotación, analizar la distribución de los ingresos y comparar los ingresos promedio de empleados que permanecen en la organización y aquellos que se retiran.
 
-## Dashboard publicado
+## 2. Acceso al dashboard
 
-Consulta la aplicación interactiva en Streamlit Community Cloud:
+El dashboard se encuentra publicado en Streamlit Community Cloud y puede consultarse en el siguiente enlace:
 
 https://dashboard-rotacion-empleados-rgk9fwtahenszx5ulcrfxb.streamlit.app/
 
-Captura de pantalla del dashboard
+## 3. Captura de pantalla del dashboard
 
-La siguiente imagen corresponde a la aplicación en funcionamiento:
+La siguiente imagen permite observar la interfaz de la aplicación y sus principales indicadores y visualizaciones.
 
-<img width="1910" height="1030" alt="Screenshot 2026-11-25 225941" src="https://github.com/user-attachments/assets/baa32104-821c-475c-9809-b065b5666718" />
+<img width="1911" height="1071" alt="image" src="https://github.com/user-attachments/assets/f8b5487b-2773-4d5a-b53d-52bfe5337b18" />
 
-## Hallazgos principales del análisis
 
-- De los 1.470 empleados analizados, 237 registraron retiro de la organización, equivalentes aproximadamente al 16,12 %.
+## 4. Principales hallazgos del análisis exploratorio
 
-- El ingreso mensual promedio de los empleados que permanecieron fue de $6.832,74.
+A partir del análisis del conjunto de datos se identificaron los siguientes hallazgos:
 
-- El ingreso mensual promedio de los empleados que se retiraron fue de $4.787,09.
+1. **Diferencias en los ingresos mensuales:** los empleados que permanecen en la organización presentan un ingreso mensual promedio aproximado de $6.832,74, mientras que los empleados que se retiran presentan un promedio de $4.787,09.
 
-- Se observan diferencias en los ingresos mensuales según el nivel del cargo y el departamento.
+2. **Diferencias estadísticamente significativas:** mediante la prueba t de Welch se identificó una diferencia estadísticamente significativa entre los ingresos promedio de los empleados que permanecen y los que se retiran.
 
-- La prueba t de Welch encontró una diferencia estadísticamente significativa entre los ingresos promedio de quienes permanecieron y quienes se retiraron.
+3. **Relación entre edad e ingresos:** se encontró una relación positiva entre la edad y el ingreso mensual, con un coeficiente de correlación de 0,4979. Esto indica que, en general, los empleados de mayor edad tienden a presentar ingresos más altos.
 
-Estos resultados muestran diferencias entre grupos, pero no demuestran que el salario sea la causa directa de la rotación.
+4. **Comportamiento de la rotación:** el análisis por departamento permite explorar las diferencias en la cantidad de empleados que permanecen y se retiran, identificando áreas que pueden requerir mayor atención en las estrategias de retención.
 
-## Tecnologías utilizadas
+5. **Ingresos según el nivel del cargo:** las visualizaciones permiten observar cómo varían los ingresos mensuales según el nivel jerárquico y el departamento de los empleados.
 
-- Python
-- Streamlit
-- Pandas
-- Plotly
-- SciPy
-- GitHub
-- Streamlit Community Cloud
+**Nota:** Las diferencias y relaciones identificadas representan asociaciones observadas en los datos y no demuestran por sí solas relaciones de causa y efecto.
 
-## Estructura del repositorio
+## 5. Tecnologías utilizadas
 
+- Python: lenguaje de programación.
+- Pandas: manipulación y análisis de datos.
+- Streamlit: desarrollo del dashboard interactivo.
+- Plotly: creación de gráficos interactivos.
+- SciPy: aplicación de pruebas estadísticas.
+- GitHub: almacenamiento y documentación del proyecto.
+- Streamlit Community Cloud: publicación de la aplicación.
+
+## 6. Estructura del proyecto
+
+```text
 Dashboard-Rotacion-Empleados/
 │
 ├── app.py
 ├── WA_Fn-UseC_-HR-Employee-Attrition.csv
 ├── requirements.txt
 ├── README.md
-└── capturas/
+│
+└── images/
     └── dashboard.png
+```
 
-## Instalación y ejecución local
+## 7. Instrucciones de instalación y ejecución
 
-Para ejecutar el proyecto en un equipo local, sigue estos pasos:
+Para ejecutar el proyecto localmente, sigue estos pasos:
 
-1. Clonar el repositorio
+**Paso 1. Clonar el repositorio**
+
+```bash
 git clone https://github.com/Dayannajimenez00/Dashboard-Rotacion-Empleados.git
+```
 
-2. Ingresar a la carpeta del proyecto
+**Paso 2. Ingresar a la carpeta del proyecto**
+
+```bash
 cd Dashboard-Rotacion-Empleados
+```
 
-3. Instalar las dependencias
+**Paso 3. Crear un entorno virtual**
+
+```bash
+python -m venv venv
+```
+
+**Paso 4. Activar el entorno virtual**
+
+En Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+En Linux o macOS:
+
+```bash
+source venv/bin/activate
+```
+
+**Paso 5. Instalar las dependencias**
+
+```bash
 pip install -r requirements.txt
+```
 
-4. Ejecutar la aplicación
+**Paso 6. Ejecutar la aplicación**
+
+```bash
 streamlit run app.py
+```
 
-5. Abrir el dashboard
-Abre en el navegador la dirección local que proporciona Streamlit, normalmente:
+**Paso 7. Abrir el dashboard**
 
+Una vez ejecutado el comando anterior, Streamlit mostrará una dirección local en el navegador, normalmente:
+
+```text
 http://localhost:8501
+```
 
-## Información académica
+## 8. Conclusiones
 
-Estudiante: Jhelenm Dayanna Jiménez Narváez
-Curso: Programación para el análisis de datos
-Universidad: Universidad Nacional Abierta y a Distancia (UNAD)
-Grupo: G26
-Actividad: Tarea 4
-Fecha: 06 de diciembre de 2026
+El desarrollo de este proyecto permitió transformar los datos de recursos humanos en información útil para comprender el comportamiento de la rotación de empleados. Mediante indicadores, visualizaciones y pruebas estadísticas fue posible identificar diferencias en los ingresos y explorar relaciones entre las características personales y laborales de los trabajadores.
 
-Fuente de los datos
-IBM HR Analytics Employee Attrition & Performance.
-
-Proyecto académico desarrollado con fines educativos para aplicar herramientas de programación y análisis de datos en el estudio de la rotación de empleados.
-
+El dashboard facilita la exploración de la información mediante filtros interactivos y presenta los resultados en un lenguaje comprensible para personas sin conocimientos especializados en análisis de datos. Finalmente, se destaca la importancia de utilizar los resultados como apoyo para evaluar las estrategias de retención y fortalecer la toma de decisiones en la gestión del talento humano.
 
